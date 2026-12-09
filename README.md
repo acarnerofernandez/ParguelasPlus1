@@ -141,3 +141,7 @@ Para hacer el back up es algo tan simple como ir a real y darle a back up format
 
 ![img.png](Imagenes/img_23.png)
 
+## Declaracion de ia
+
+Se ha usado Gemini para la correcion de errores y tambien se ha usado para que me explicase mas en detalle algun punto que no entendi bien o no sabia como hacerlo
+
