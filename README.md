@@ -39,7 +39,9 @@ lo que pasaba es que ese espacio me estaba generando un error
 
 ![img_4.png](Imagenes/img_4.png)
 
-Con el apartado de personas de contacto no tuve ningun problema, ya que es bastante parecido al apartado anterior![img.png](Imagenes/img_6.png)
+Con el apartado de personas de contacto no tuve ningun problema, ya que es bastante parecido al apartado anterior!
+
+[img.png](Imagenes/img_6.png)
 
 ![img_5.png](Imagenes/img_5.png)
 
@@ -52,6 +54,7 @@ es que el id de la categoria para los servicios es 705000 cuando en productos es
 Exportacion del iva
 
 ![img_7.png](Imagenes/img_7.png)
+
 
 ### Confirmacion de Productos
 
@@ -86,6 +89,8 @@ Tecnologias do Minho
 
 ![img_18.png](Imagenes/img_18.png)
 
+![img_24.png](Imagenes/img_24.png)
+
 ## Facturas recibida
 
 ![img_17.png](Imagenes/img_17.png)
@@ -100,7 +105,7 @@ Tecnologias do Minho
 
 | Modelo | Filas en la hoja | Registros en Odoo | Diferencia y causa |
 | :--- | :---: | :---: | :--- |
-| **Clientes** | 7 | 6 | `-1` — El cliente autónomo sale en la lista de *Individuos*. |
+| **Clientes** | 8 | 8 | `0` — Para ver todos los clientes tenia que filtrar por la etiqueta cliente |
 | **Proveedores** | 5 | 5 | `0` — Todos importados correctamente. |
 | **Personas de contacto** | 12 | 12 | `0` — Todas importadas . |
 | **Productos** | 14 | 14 | `0` — Todos creados . |
@@ -114,7 +119,7 @@ Tecnologias do Minho
 * **Infodistribución Galicia S.A. (`P001`):** Correo (`pedidos@infodist.example`) y teléfono (`+34 981 555 301`) correctos.
 
 
-## Instalacion de ub modulo
+## Instalacion de un modulo
 ### Proyectos
 
 Las limitaciones de Enterprise son la vista Gantt con dependencias,
@@ -145,3 +150,12 @@ Para hacer el back up es algo tan simple como ir a real y darle a back up format
 
 Se ha usado Gemini para la correcion de errores y tambien se ha usado para que me explicase mas en detalle algun punto que no entendi bien o no sabia como hacerlo
 
+## ERRORES 
+
+
+
+| Fecha | Problema / Incidencia | Causa y solución aplicada |
+| :--- | :--- | :--- |
+| 07/12/2026 | **Error al importar etiquetas en clientes** (`"Autonomo, Mayotista"`). | El espacio en blanco después de la coma hacía que Odoo no reconociera la etiqueta existente e intentara buscarla con un espacio inicial. Se eliminó el espacio (`"Autonomo,Mayorista"`) y se corrigió la errata antes de reimportar. |
+| 07/12/2026 | **Cuenta contable incorrecta en productos de servicio** (`SV-001`, `SV-002`). | Al importar el catálogo, todos los artículos apuntaban por defecto a la cuenta de ventas de mercaderías (`700000`). Se asignó manualmente/por importación la cuenta `705000` (*Prestaciones de servicios*) a los servicios. |
+| 09/12/2026 | **Menos clientes en el recuento de clientes tras la importación.** | En la vista general de *Contactos* aparecían mezcladas empresas, autónomos, personas de contacto y contactos del sistema. Se aplicó el filtro por etiqueta **Cliente** para verificar los 8 registros exactos. |
